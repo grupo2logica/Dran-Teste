@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Diagrama de Dran - Oficial</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            background: #eceff1; 
+            padding: 10px; 
+            margin: 0;
+            /* Evita seleção de texto e menus contextuais ao tocar */
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .container { display: flex; gap: 20px; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); flex-wrap: wrap; justify-content: center; width: 95%; max-width: 1000px; }
+        #controls { width: 100%; max-width: 320px; display: flex; flex-direction: column; }
+        .btn-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+        button { padding: 12px 5px; cursor: pointer; border: 1px solid #cfd8dc; border-radius: 8px; font-weight: bold; font-size: 14px; background: #fff; touch-action: manipulation; }
+        button.active { background: #263238; color: white; border-color: #263238; }
+        #btnNegTudo { background: #ffeaa7; color: #d63031; grid-column: span 4; border: 2px solid #fdcb6e; }
+        .action-btn { width: 100%; margin-top: 8px; font-size: 13px; padding: 10px; border: none; color: white; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        .btn-save { background: #6c5ce7; margin-bottom: 5px; }
+        .btn-clear-diag { background: #ff7675; }
+        .btn-clear-log { background: #74b9ff; }
+        #log-area { margin-top: 10px; height: 110px; border: 1px solid #dfe6e9; padding: 10px; font-size: 12px; background: #f9f9f9; overflow-y: auto; border-radius: 6px; }
+        .orientacao { font-size: 11px; background: #f1f2f6; padding: 10px; border-radius: 8px; margin-top: 10px; border-left: 4px solid #263238; }
+        #canvas-container { width: 100%; display: flex; justify-content: center; align-items: center; }
+        canvas { max-width: 100% !important; height: auto !important; border-radius: 10px; touch-action: none; }
+    </style>
+</head>
+<body>
+    <h1 style="color: #2d3436; font-size: 24px; margin: 15px 0; text-align: center;">Diagrama de Dran</h1>
+    <div class="container">
+        <div id="canvas-container"></div>
+        <div id="controls">
+            <div class="btn-group">
+                <button id="btnP" class="active" onclick="setLetra('P')">P</button>
+                <button id="btnQ" onclick="setLetra('Q')">Q</button>
+                <button id="btnR" onclick="setLetra('R')">R</button>
+                <button id="btnNeg" style="color:#d63031" onclick="negarLetraInstantanea()">¬</button>
+            </div>
+            <div class="btn-group">
+                <button id="AND" class="active" onclick="setOp('AND')">∧</button>
+                <button id="OR" onclick="setOp('OR')">∨</button>
+                <button id="IF" onclick="setOp('IF')">→</button>
+                <button id="IFF" onclick="setOp('IFF')">↔</button>
+                <button id="btnNegTudo" onclick="negarExpressaoInteira()">¬(Expressão)</button>
+            </div>
+            <button class="action-btn btn-save" onclick="registrarTextoLogs()">💾 Registrar Expressão</button>
+            <button class="action-btn btn-clear-diag" onclick="limparDiagrama()">Limpar Diagrama</button>
+            <button class="action-btn btn-clear-log" onclick="limparLogs()">Limpar Histórico</button>
+            <div id="log-area"><b>Histórico de Expressões:</b><br></div>
+            <div class="orientacao">
+                🟢 <b>Tautologia:</b> Todo o caminho verde.<br>
+                🔴 <b>Contradição:</b> Todo o caminho vermelho.<br>
+                🟡 <b>Contingência:</b> Caminho misto.
+            </div>
+        </div>
+    </div>
+    <script src="sketch.js"></script>
+</body>
+</html>
